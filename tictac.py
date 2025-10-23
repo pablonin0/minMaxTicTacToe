@@ -34,18 +34,34 @@ def minimax(b, is_maximizing):
                 best = min(best, minimax(b, True))
                 b[i] = " "
         return best
+    
+
+def print_score_board(scores):
+    print("\nMove scores for O:")
+    print(f"{scores[0]} | {scores[1]} | {scores[2]}")
+    print("--+---+--")
+    print(f"{scores[3]} | {scores[4]} | {scores[5]}")
+    print("--+---+--")
+    print(f"{scores[6]} | {scores[7]} | {scores[8]}\n")
 
 def best_move(b):
     best_val = -math.inf
     move = None
+    scores = [" "] * 9  # NEW: store minimax scores
+
     for i in range(9):
         if b[i] == " ":
             b[i] = "O"
             val = minimax(b, False)
             b[i] = " "
+            scores[i] = val  # NEW: save score for display
             if val > best_val:
                 best_val = val
                 move = i
+
+    print_board(b)
+    print_score_board(scores)
+    print(f"Best move = {move} with score {best_val}\n")
     return move
 
 # --- main game ---
