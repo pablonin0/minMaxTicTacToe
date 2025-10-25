@@ -36,61 +36,86 @@ def minimax(b, is_maximizing):
         return best
     
 
-def print_score_board(scores):
-    print("\nMove scores for O:")
-    print(f"{scores[0]} | {scores[1]} | {scores[2]}")
-    print("--+---+--")
-    print(f"{scores[3]} | {scores[4]} | {scores[5]}")
-    print("--+---+--")
-    print(f"{scores[6]} | {scores[7]} | {scores[8]}\n")
+
+
 
 def best_move(b):
     best_val = -math.inf
     move = None
-    scores = [" "] * 9  # NEW: store minimax scores
-
     for i in range(9):
         if b[i] == " ":
             b[i] = "O"
             val = minimax(b, False)
             b[i] = " "
-            scores[i] = val  # NEW: save score for display
             if val > best_val:
                 best_val = val
                 move = i
-
-    print_board(b)
-    print_score_board(scores)
-    print(f"Best move = {move} with score {best_val}\n")
     return move
+
+def ai_turn(board):
+    ai = best_move(board)
+    if ai is None:
+        print("AI: no moves available.")
+        return board
+    board[ai] = "O"
+    print_board(board)
+    return board
+
 
 # --- main game ---
 board = [" "] * 9
 print_board(board)
 
 while True:
-    # CONTRINCANTE
+    #CONTRINCANTE
+    #Checar tablero 9 posiciones
+    #cord x y sector 
+    
+    Fila11 = [33,66,1]
+    Fila12 = [33,66,2]
+    Fila13 = [33,66,3]
 
-    move = int(input("Enter your move (0–8): "))
+    Fila21 = [33,66,4]
+    Fila22 = [33,66,5]
+    Fila23 = [33,66,6]
+
+    Fila31 = [33,66,7]
+    Fila32 = [33,66,8]
+    Fila33 = [33,66,9]
+
+    #checar cada uno 
+    #evaulua si el senor deteca ficha del contrincante
+    #checar sector  fila33[2] = 8
+    #move = 8 
+    
+
+    #botton ejecutta 
+    #revisar tablero
+    #y realiza respuesta de jugada
+
+
+
+    move = int(input("Enter your move (0–8):"))
+
+    #si el moviemnto esta en una posicion diferemnte de vacio 
     if board[move] != " ":
         print("Invalid move.")
         continue
     board[move] = "X"
-
     #checks if there the current position is a winning one
-    if winner(board): break
+    if winner(board): 
+        break
 
 
     #NOSOTROS
     # AI
-    ai = best_move(board)
-    
-    #Actualiza la posicion de juego 
-    board[ai] = "O"
-    print(f"AI plays {ai}")
-    
+    board = ai_turn(board)
+
+  
     #checks if there the current position is a winning one
-    if winner(board): break
+    if winner(board): 
+        break
+    #revisar tablero
 
 print_board(board)
 print("Winner:", winner(board))
